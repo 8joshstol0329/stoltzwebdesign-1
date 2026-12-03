@@ -3974,9 +3974,9 @@ header.is-scrolled .navbar-brand img { scale: 0.82; }
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 2rem auto 0;
 }
 
@@ -4028,8 +4028,27 @@ header.is-scrolled .navbar-brand img { scale: 0.82; }
 
 /* ---------- Screenshot: sits in a dark well, rounded at the top ---------- */
 .card-preview {
+  position: relative;        /* anchors the "In progress" tag */
   padding: 18px 18px 0;
   background: #071a2c;
+}
+
+/* "In progress" tag on cards for sites that aren't finished yet */
+.card-status {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 1;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-navy);
+  background: var(--color-tan);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .card-preview img {
@@ -4052,14 +4071,18 @@ header.is-scrolled .navbar-brand img { scale: 0.82; }
 }
 
 /* ---------- Text + button ---------- */
+/* Three cards per row, so the button sits under the text instead of beside it */
 .card-body {
   display: grid;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 16px 24px;
-  padding: 26px 28px 28px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;     /* buttons line up along the bottom of every card */
+  align-items: start;
+  gap: 20px;
+  padding: 24px 24px 26px;
 }
+
+.card-body .btn-view-project { justify-self: start; }
 
 .card-text {
   display: flex;
@@ -4132,7 +4155,7 @@ header.is-scrolled .navbar-brand img { scale: 0.82; }
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 24px auto 0;
   padding: 28px 36px;
   background: rgba(200, 224, 0, 0.05);
@@ -4191,16 +4214,17 @@ header.is-scrolled .navbar-brand img { scale: 0.82; }
   outline-offset: 3px;
 }
 
-/* ---------- Small laptops & tablets: button drops under the text ---------- */
+/* ---------- Small laptops & tablets: three tighter cards ---------- */
 @media (max-width: 1024px) {
-  .card-body {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
+  .cards-grid { gap: 18px; }
 
-  .btn-view-project { justify-self: start; }
+  .card-preview { padding: 14px 14px 0; }
 
-  .client-name { font-size: 1.5rem; }
+  .card-status { top: 22px; right: 22px; }
+
+  .card-body { padding: 20px 20px 22px; }
+
+  .client-name { font-size: 1.375rem; }
 }
 
 /* ---------- Tablet & phone: one card per row, band stacks ---------- */
@@ -4246,7 +4270,7 @@ header.is-scrolled .navbar-brand img { scale: 0.82; }
     justify-content: center;
   }
 
-  .btn-view-project { justify-self: stretch; }
+  .card-body .btn-view-project { justify-self: stretch; }
 }
 
 /* ==========================================================================
@@ -6128,6 +6152,141 @@ a.footer-contact-item:hover { color: var(--color-accent); }
   .case-feature-card,
   .case-cta { transition: none; }
   .case-cta:hover { transform: none; }
+}
+
+/* Print work: the whole business card fills the tile, like a real card.
+   Same dark well as the website screenshots, padded on every side. */
+.card-preview.card-preview--print {
+  padding: 18px;
+}
+
+/* Full width at the card's own shape (no 16:9 crop), rounded like a printed
+   card, and no scroll-down on hover or tap. Listed with the hover and touch
+   selectors so it outranks the screenshot scroll rules above. */
+.card-preview.card-preview--print img,
+.card:hover .card-preview.card-preview--print img,
+.touch-anim .card.is-lit .card-preview.card-preview--print img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: 50% 50%;
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transition: none;
+}
+
+/* ==========================================================================
+   REVIEWS
+   Real Google reviews in two cards. Same container, padding and card style
+   as the other sections (navy-deep card, lime labels, tan links).
+   ========================================================================== */
+.reviews-section {
+  position: relative;                 /* anchors the SEC_0X corner tag */
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;                  /* same container as the other sections */
+  margin: 0 auto;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 32px;
+  background: var(--color-navy-deep);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 12px;
+}
+
+.review-stars {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 3px;
+  color: #f2b01e;                     /* Google star gold */
+}
+
+.review-quote { margin: 0; }
+
+.review-quote p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-white);
+}
+
+.review-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;                   /* names line up when quotes are different lengths */
+}
+
+.review-name {
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+}
+
+.review-biz {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.review-source {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  min-height: 44px;                   /* full-size tap target */
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-tan);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.review-source:hover { color: var(--color-accent); }
+
+.review-source:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Tablet & phone: one review per row */
+@media (max-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+    gap: 16px;
+  }
+
+  .reviews-section .section-heading { max-width: 560px; }
+
+  .review-card { padding: 24px; }
+
+  .review-quote p { font-size: 1.05rem; }
+}
+
+/* Small phones: same 16px side gutter as the other sections */
+@media (max-width: 480px) {
+  .reviews-section {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+}
+
+@media (min-width: 1600px) {
+  .reviews-grid { max-width: var(--wide-container); }
 }
 /* ==========================================================================
    15. BIG SCREENS: WIDER MIDDLE SECTIONS
