@@ -635,7 +635,13 @@ document.addEventListener('DOMContentLoaded', function () {
           body: data,
           headers: { 'Accept': 'application/json' }
         });
-        if (res.ok) showSent();
+        if (res.ok) {
+          showSent();
+          // Google Analytics: count a lead only after the message really sent
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { form_name: 'start_a_project' });
+          }
+        }
         else statusText.textContent = statusText.dataset.message;
       } catch {
         statusText.textContent = statusText.dataset.message;
